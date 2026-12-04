@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { u, pages } from '../lib';
+---
+<Base title="Page not found · vBase" description="This page isn't on the vBase website.">
+  <section style="max-width: 1240px; margin: 0 auto; padding: 120px var(--gutter) 140px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+    <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary)">404</span>
+    <h1 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">This page isn't here</h1>
+    <p style="margin: 0; font-size: 18px; color: var(--foreground-secondary); max-width: 36em">It may have moved. The rest of the site is a click away.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <a href={u(pages.home)} class="ug-btn ug-btn--primary ug-btn--lg">vBase home</a>
+      <a href="https://vbase.docs.onecomet.co.nz" class="ug-btn ug-btn--lg">Documentation</a>
+    </div>
+  </section>
+</Base>
