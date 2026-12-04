@@ -1,0 +1,40 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/unicron.css';
+import '../styles/site.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { u, launched } from '../lib';
+
+interface Props { title: string; description: string; current?: string }
+const { title, description, current } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <link rel="icon" type="image/png" href={u('/favicon.png')}>
+  <meta name="theme-color" content="#17221a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={new URL(u('/images/vpc-topology.webp'), Astro.site)}>
+  <meta property="og:site_name" content="vBase by ONECOMET">
+  {!launched && <meta name="robots" content="noindex, nofollow">}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <SiteHeader current={current} />
+  <main id="main">
+    <slot />
+  </main>
+  <SiteFooter />
+</body>
+</html>

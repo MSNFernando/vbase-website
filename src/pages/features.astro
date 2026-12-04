@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import { u, pages, CONTACT } from '../lib';
+
+class Component {
+  renderVals() {
+    const A = 'Available', C = 'Coming';
+    const g = (id, title, text, items) => ({ id, title, text, items: items.map(([state, name, t]) => ({
+      state, name, text: t, pillClass: state === A ? 'ug-pill ug-pill--success' : 'ug-pill ug-pill--neutral' })) });
+    return { groups: [
+      g('compute', 'Compute', 'Virtual machines for Linux and Windows, on KVM.', [
+        [A, 'Linux and Windows Server VMs', 'Import cloud images (Ubuntu, Debian and others) or build Windows Server templates from Microsoft\'s ISO. Sizes by instance type; SSH keys or an admin password set at first boot.'],
+        [A, 'Console in the browser', 'The graphical screen and the serial console, from any browser. No VPN or client needed.'],
+        [A, 'Snapshots', 'Snapshots of a VM\'s disks, kept on Ceph; roll back or make a new VM from one.'],
+        [A, 'Software at first boot', 'Choose software from a catalog when you launch a Windows VM, and it\'s installed before you sign in.'],
+        [A, 'Endpoint protection', 'Optional ThreatDown agent on new VMs, with each VM\'s protection shown in the console.'],
+        [C, 'Windows licensing', 'Activation your way: a provider\'s SPLA, your KMS host, MAK keys or Datacenter per host, with reporting.'],
+      ]),
+      g('network', 'Networking', 'Private networks for every tenant, with a router you never have to log in to.', [
+        [A, 'VPCs and subnets', 'Isolated networks per tenant, with public and private subnets. Public ones reach the internet through the router.'],
+        [A, 'Firewalls', 'Stateful rules at each VM\'s port, so they hold between VMs on the same subnet too.'],
+        [A, 'Web publishing', 'Put a website on a VM online at your own domain, with an HTTPS certificate issued and renewed for you.'],
+        [A, 'Tailscale access', 'Reach a VPC from your laptop or phone through your own tailnet, with nothing opened to the internet.'],
+        [C, 'Floating IPs', 'A public address you move between VMs.'],
+        [C, 'DNS zones', 'Your domains\' records hosted in vBase. (A directory already serves DNS to its whole VPC.)'],
+        [C, 'VPNs', 'Site-to-site links between a VPC and your office.'],
+      ]),
+      g('storage', 'Storage', 'Ceph underneath, so a failed disk doesn\'t lose data.', [
+        [A, 'Block volumes', 'Disks you attach to VMs, grow, and snapshot.'],
+        [A, 'Object storage', 'S3-compatible buckets with keys per tenant, for backups and apps.'],
+        [A, 'Two copies of everything', 'Every piece of data on two disks, ideally on two servers. vBase sets Ceph up and keeps it healthy.'],
+        [A, 'Drive health', 'Every drive checked every 15 minutes, with a plain verdict and steps to replace one.'],
+        [C, 'File sharing', 'Shared folders for teams, in the browser and on their computers.'],
+      ]),
+      g('data', 'Databases', 'Managed PostgreSQL inside your private network.', [
+        [A, 'PostgreSQL', 'A database in a few clicks, reachable only from your VPC.'],
+        [A, 'Backups and point-in-time restore', 'Nightly backups to object storage, and restore to the latest moment or any time in between.'],
+      ]),
+      g('identity', 'Identity', 'Sign-in for your people, and a directory for your VMs.', [
+        [A, 'Directories', 'An Active Directory-compatible domain (Samba) with two controllers in your VPC. Windows and Linux VMs join at launch.'],
+        [A, 'Directory care', 'Health checks, nightly encrypted backups and restore, a failed controller replaced in minutes, weekly patching one controller at a time.'],
+        [A, 'Two-factor sign-in', 'Authenticator-app codes and recovery codes. Required for platform admins by default.'],
+        [A, 'Members and roles', 'Owner, admin, operator and viewer in each tenant, invitations by email, and API tokens.'],
+        [C, 'Microsoft Active Directory', 'Directories on Windows Server controllers, for software that needs Microsoft\'s own.'],
+      ]),
+      g('platform', 'Running the platform', 'The parts that keep vBase itself easy to run.', [
+        [A, 'Install from a USB stick', 'vBase Imager writes the stick; each server boots from it and joins the first.'],
+        [A, 'Signed updates from the console', 'Releases are signed. Install one from the console, host by host, the control plane last.'],
+        [A, 'Activity log', 'Every change and every sign-in, failed ones too, with who did it.'],
+        [A, 'Branding and a public portal', 'Your name, logo and colours on the sign-in page and email, at your own address.'],
+        [A, 'Email, with a test mode', 'Send through your mail server, or keep email in vBase while you test.'],
+        [C, 'Apps for homelabs', 'One-click apps and bundles: Home Assistant, Jellyfin, Immich and more.'],
+        [C, 'Containers', 'Run container images without managing VMs.'],
+        [C, 'Virtual desktops', 'Windows desktops in the browser for your team (Workspaces).'],
+      ]),
+    ] };
+  }
+}
+const { groups } = new Component().renderVals();
+---
+<Base title="vBase features" description="What's in vBase today, and what's coming: compute, networking, storage, databases, directories and security." current="features">
+<div>
+
+  <section aria-labelledby="top" style="max-width: 1240px; margin: 0 auto; padding: 72px var(--gutter) 32px; display: flex; flex-direction: column; gap: 14px">
+    <h1 id="top" style="margin: 0; font-size: clamp(36px, 4.4vw, 52px); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; max-width: 18em">Everything in vBase</h1>
+    <p style="margin: 0; font-size: 19px; color: var(--foreground-secondary); max-width: 40em">What's in vBase today, and what's coming next. Each part is managed from vStrata, the console, and from the API.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--muted-foreground)">
+      <span class="ug-pill ug-pill--success">Available</span> in vBase now
+      <span class="ug-pill ug-pill--neutral" style="margin-left: 12px">Coming</span> planned, not built yet
+    </div>
+  </section>
+
+  <figure style="max-width: 1240px; margin: 0 auto; padding: 8px var(--gutter) 56px; display: flex; flex-direction: column; gap: 10px">
+    <img src={u("/images/firewalls.webp")} width="2880" height="1800" alt="vStrata's Firewalls page: three firewalls in a VPC, with the web firewall's inbound rules and the two VMs it's attached to" style="display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border)">
+    <figcaption style="font-size: 14px; color: var(--muted-foreground)">Firewalls in vStrata: rules apply on each VM's own port, between VMs in the same subnet too.</figcaption>
+  </figure>
+
+  <div style="max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter) 96px; display: flex; flex-direction: column; gap: 40px">
+    {groups.map((g) => (
+      <section aria-labelledby={g.id} style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px; padding-top: 32px; border-top: 1px solid var(--border)">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <h2 id={g.id} style="margin: 0; font-size: 24px; font-weight: 800">{g.title}</h2>
+          <p style="margin: 0; color: var(--foreground-secondary)">{g.text}</p>
+        </div>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; grid-column: span 2">
+          {g.items.map((it) => (
+            <li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--card)">
+              <span class={it.pillClass} style="flex-shrink: 0; margin-top: 2px">{it.state}</span>
+              <span style="display: flex; flex-direction: column; gap: 2px">
+                <span style="font-weight: 800">{it.name}</span>
+                <span style="color: var(--foreground-secondary); font-size: 15px">{it.text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</div>
+</Base>

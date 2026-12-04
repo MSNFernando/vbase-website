@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { u, pages, CONTACT } from '../lib';
+---
+<Base title="vBase for homelabs" description="vBase for homelabs: free, on one host or several. A real cloud console for the servers you already have." current="homelab">
+<div>
+
+  <section aria-labelledby="top" style="background: var(--background-subtle); border-bottom: 1px solid var(--border)">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 80px var(--gutter) 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 48px; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary)">For homelabs</span>
+        <h1 id="top" style="margin: 0; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.06; font-weight: 800; letter-spacing: -0.02em">A real cloud in your homelab. Free.</h1>
+        <p style="margin: 0; font-size: 19px; color: var(--foreground-secondary); max-width: 32em">Run the same platform a hosting company would, on a spare PC or a small rack: VMs, private networks, storage and databases, reachable from anywhere through Tailscale.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <a href={u(pages.download)} class="ug-btn ug-btn--primary ug-btn--lg" style="text-decoration: none">Download vBase</a>
+          <a href="https://vbase.docs.onecomet.co.nz/start/requirements/" class="ug-btn ug-btn--lg" style="text-decoration: none">Check your hardware</a>
+        </div>
+      </div>
+      <div class="ug-card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-size: 18px; font-weight: 800">What you need</span>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+          <li style="display: flex; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg><span><b>An x86-64 PC or server</b> with UEFI and virtualisation (VT-x or AMD-V) turned on</span></li>
+          <li style="display: flex; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg><span><b>8 GB of memory</b> runs a small lab; more runs more VMs</span></li>
+          <li style="display: flex; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg><span><b>A 32 GB USB stick</b> the server runs from, and <b>one or more SSDs</b> for VMs</span></li>
+          <li style="display: flex; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg><span><b>A network port</b> with a fixed address; a second one keeps VM traffic separate</span></li>
+        </ul>
+        <span style="font-size: 14px; color: var(--muted-foreground)">Two disks keep your data safe if one fails. Check second-hand SSDs' health first.</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="today" style="max-width: 1240px; margin: 0 auto; padding: 72px var(--gutter) 24px">
+    <h2 id="today" style="margin: 0 0 8px; font-size: 32px; font-weight: 800">What you can run today</h2>
+    <p style="margin: 0 0 28px; color: var(--foreground-secondary); max-width: 44em">Everything here is in the free edition, on one host or several.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px">
+      <div class="ug-card" style="padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 800">Windows and Linux VMs</span><span style="color: var(--foreground-secondary); font-size: 15px">Build a Windows Server template from Microsoft's ISO once, then launch it in minutes. Linux from any cloud image.</span></div>
+      <div class="ug-card" style="padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 800">Your lab from anywhere</span><span style="color: var(--foreground-secondary); font-size: 15px">Connect a network to your Tailscale tailnet and reach your VMs from your phone or laptop, with no ports opened at home.</span></div>
+      <div class="ug-card" style="padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 800">Websites with HTTPS</span><span style="color: var(--foreground-secondary); font-size: 15px">Publish a site running on a VM at your own domain, with a certificate issued and renewed for you.</span></div>
+      <div class="ug-card" style="padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 800">A home domain</span><span style="color: var(--foreground-secondary); font-size: 15px">An Active Directory-compatible directory for practising Windows administration, with VMs that join it at launch.</span></div>
+      <div class="ug-card" style="padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 800">Databases and S3</span><span style="color: var(--foreground-secondary); font-size: 15px">PostgreSQL with backups, and S3-compatible buckets for your apps and backups.</span></div>
+      <div class="ug-card" style="padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 800">A test mail server</span><span style="color: var(--foreground-secondary); font-size: 15px">Catch the email your apps send in a web inbox, and see vBase's own email without setting up a mail account.</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="coming" style="max-width: 1240px; margin: 0 auto; padding: 72px var(--gutter) 24px">
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; margin-bottom: 8px">
+      <h2 id="coming" style="margin: 0; font-size: 32px; font-weight: 800">Coming for homelabs</h2>
+      <span class="ug-pill ug-pill--neutral">Coming</span>
+    </div>
+    <p style="margin: 0 0 28px; color: var(--foreground-secondary); max-width: 44em">What we're building next for home and small-office setups.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px">
+      <div style="padding: 22px; border: 1px dashed var(--control-border); border-radius: 12px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 800">One-click apps</span><span style="color: var(--foreground-secondary); font-size: 15px">Home Assistant, Jellyfin, Plex, Immich, Vaultwarden and more, and bundles such as a media server or a smart home, set up together.</span></div>
+      <div style="padding: 22px; border: 1px dashed var(--control-border); border-radius: 12px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 800">A simpler single host</span><span style="color: var(--foreground-secondary); font-size: 15px">Local disks without Ceph and a home view that puts your apps first, for one machine.</span></div>
+      <div style="padding: 22px; border: 1px dashed var(--control-border); border-radius: 12px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 800">GPU and USB passthrough</span><span style="color: var(--foreground-secondary); font-size: 15px">Hardware transcoding for media servers, and Zigbee or Z-Wave sticks for Home Assistant.</span></div>
+      <div style="padding: 22px; border: 1px dashed var(--control-border); border-radius: 12px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 800">Spare PCs as storage</span><span style="color: var(--foreground-secondary); font-size: 15px">Add old computers as storage-only hosts, or a small one as a tie-breaker, so two servers keep their data safe.</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cta" style="max-width: 1240px; margin: 0 auto; padding: 72px var(--gutter) 96px">
+    <div class="ug-card" style="padding: 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; background: var(--background-subtle)">
+      <div style="display: flex; flex-direction: column; gap: 6px; max-width: 40em">
+        <h2 id="cta" style="margin: 0; font-size: 26px; font-weight: 800">Free for your homelab</h2>
+        <p style="margin: 0; color: var(--foreground-secondary)">Free to install and use. Support Assurance is there if you ever want a hand.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <a href={u(pages.download)} class="ug-btn ug-btn--primary ug-btn--lg" style="text-decoration: none">Download vBase</a>
+        <a href="https://vbase.docs.onecomet.co.nz/start/write-the-stick/" class="ug-btn ug-btn--lg" style="text-decoration: none">Read the install guide</a>
+      </div>
+    </div>
+  </section>
+</div>
+</Base>

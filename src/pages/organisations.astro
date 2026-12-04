@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { u, pages, CONTACT } from '../lib';
+---
+<Base title="vBase for organisations and service providers" description="vBase for organisations and service providers: a cloud you own, on your premises, or cloud you sell under your own name." current="organisations">
+<div>
+
+  <section aria-labelledby="top" style="max-width: 1240px; margin: 0 auto; padding: 80px var(--gutter) 40px; display: flex; flex-direction: column; gap: 16px">
+    <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary)">For organisations</span>
+    <h1 id="top" style="margin: 0; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.06; font-weight: 800; letter-spacing: -0.02em; max-width: 16em">A cloud you own, on your premises</h1>
+    <p style="margin: 0; font-size: 19px; color: var(--foreground-secondary); max-width: 40em">For agencies, businesses and enterprises that keep their workloads and data on their own hardware: the self-service of a public cloud, without the data leaving your building.</p>
+  </section>
+
+  <section aria-labelledby="private" style="max-width: 1240px; margin: 0 auto; padding: 24px var(--gutter) 24px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px">
+      <div class="ug-card" style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 800">Departments as tenants</span><span style="color: var(--foreground-secondary); font-size: 15px">Each team gets its own tenant and networks, with owners, admins, operators and viewers. Nothing one team does reaches another.</span></div>
+      <div class="ug-card" style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 800">Your own directory</span><span style="color: var(--foreground-secondary); font-size: 15px">A managed, Active Directory-compatible domain in each network: backed up, patched and repaired for you. Windows and Linux VMs join it at launch.</span></div>
+      <div class="ug-card" style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 800">Accountable by design</span><span style="color: var(--foreground-secondary); font-size: 15px">Two-factor sign-in, required for platform admins; every change and sign-in in the activity log; signed updates you choose when to install.</span></div>
+      <div class="ug-card" style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 800">Data that stays put</span><span style="color: var(--foreground-secondary); font-size: 15px">Storage on your own disks, two copies of everything, and backups to your own object storage.</span></div>
+      <div class="ug-card" style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 800">Windows Server, done properly</span><span style="color: var(--foreground-secondary); font-size: 15px">Templates built from Microsoft's ISO on your platform. Licensing your way, per host or by key, is coming. <span class="ug-pill ug-pill--neutral">Coming</span></span></div>
+      <div class="ug-card" style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 800">Your existing storage</span><span style="color: var(--foreground-secondary); font-size: 15px">VM disks on the SAN you already own, over iSCSI, beside vBase's own storage. <span class="ug-pill ug-pill--neutral">Coming</span></span></div>
+    </div>
+  </section>
+
+  <section id="providers" aria-labelledby="prov" style="margin-top: 64px; background: var(--inverse); color: var(--inverse-foreground)">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 80px var(--gutter); display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 44em">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand)">For service providers</span>
+        <h2 id="prov" style="margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; font-weight: 800">Sell cloud under your own name</h2>
+        <p style="margin: 0; font-size: 18px; color: #d7ded8">Host many customers on one platform. Each customer has their own tenant and private networks; you run the hardware and keep the margin.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px">
+        <div style="padding: 22px; border: 1px solid #33403a; border-radius: 12px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 800">Your brand on the portal</span><span style="color: #c6d0c8; font-size: 15px">A public sign-in portal at your own address with your name, logo and colours, and the same on every email. Platform admins sign in on the private console only.</span></div>
+        <div style="padding: 22px; border: 1px solid #33403a; border-radius: 12px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 800">Customers serve themselves</span><span style="color: #c6d0c8; font-size: 15px">They launch VMs, build networks, publish websites and manage their own users, invite their colleagues and create API tokens.</span></div>
+        <div style="padding: 22px; border: 1px solid #33403a; border-radius: 12px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 800">Tenants kept apart</span><span style="color: #c6d0c8; font-size: 15px">Separate networks per tenant, firewalls at every VM, and sign-in rate limits and lockouts on the public portal.</span></div>
+        <div style="padding: 22px; border: 1px solid #33403a; border-radius: 12px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 800">Windows under SPLA <span class="ug-pill ug-pill--neutral" style="margin-left: 6px">Coming</span></span><span style="color: #c6d0c8; font-size: 15px">Your SPLA KMS host for customers' Windows VMs, the monthly report worked out for you, or customers' own licences.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sa" style="max-width: 1240px; margin: 0 auto; padding: 80px var(--gutter) 96px">
+    <div class="ug-card" style="padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 24px; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h2 id="sa" style="margin: 0; font-size: 26px; font-weight: 800">Backed by the people who build it</h2>
+        <p style="margin: 0; color: var(--foreground-secondary)">Support Assurance gives your team a direct line to vBase's engineers, help planning and upgrading, and the features larger platforms need.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end">
+        <a href={u(pages.pricing)} class="ug-btn ug-btn--primary ug-btn--lg" style="text-decoration: none">See Support Assurance</a>
+        <a href={u(pages.download)} class="ug-btn ug-btn--lg" style="text-decoration: none">Try it free</a>
+      </div>
+    </div>
+  </section>
+</div>
+</Base>

@@ -1,0 +1,11 @@
+/* Site-wide base: the artboards' shared page styles. */
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; }
+*, *::before, *::after { box-sizing: border-box; }
+a { color: var(--primary); }
+img { max-width: 100%; }
+h1, h2 { text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 10; background: var(--background); padding: 8px 12px; border-radius: 8px; }
+:root { --gutter: 32px; }
+@media (max-width: 720px) { :root { --gutter: 16px; } }

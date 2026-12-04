@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/onecomet-logo.png';
+import { u, pages, CONTACT } from '../lib';
+---
+<footer>
+  <div class="cols">
+    <div class="about">
+      <span class="brand"><Image src={logo} alt="ONECOMET" width={32} height={32} densities={[1, 2]} /><span>vBase</span></span>
+      <span class="tag">Your own cloud, on your own servers. Made in New Zealand by ONECOMET.</span>
+    </div>
+    <nav aria-labelledby="f-product">
+      <span id="f-product" class="head">Product</span>
+      <a href={u(pages.features)}>Features</a>
+      <a href={u(pages.homelab)}>For homelabs</a>
+      <a href={u(pages.organisations)}>For organisations</a>
+      <a href={u(pages.pricing)}>Pricing</a>
+      <a href={u(pages.download)}>Download</a>
+    </nav>
+    <nav aria-labelledby="f-learn">
+      <span id="f-learn" class="head">Learn</span>
+      <a href="https://vbase.docs.onecomet.co.nz">Documentation</a>
+      <a href="https://vbase.docs.onecomet.co.nz/start/requirements/">Requirements</a>
+      <a href="https://vbase.docs.onecomet.co.nz/reference/release-notes/">Release notes</a>
+      <a href="https://github.com/MSNFernando/vbase-releases">Releases on GitHub</a>
+    </nav>
+    <nav aria-labelledby="f-company">
+      <span id="f-company" class="head">Company</span>
+      <a href="https://onecomet.co.nz">ONECOMET</a>
+      <a href={u(pages.pricing)}>Support Assurance</a>
+      <a href="https://vbase.docs.onecomet.co.nz/reference/privacy/">Privacy</a>
+      <a href={CONTACT}>Contact us</a>
+    </nav>
+  </div>
+  <div class="legal">
+    <span>© {new Date().getFullYear()} ONE COMET Limited (trading as ONECOMET)</span>
+    <span>Features marked Coming are planned, not yet in vBase.</span>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--background-subtle); border-top: 1px solid var(--border); font-size: 15px; }
+  .cols { max-width: 1240px; margin: 0 auto; padding: 56px 32px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 32px; }
+  .about, nav { display: flex; flex-direction: column; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; }
+  .brand img { display: block; object-fit: contain; }
+  .tag { color: var(--muted-foreground); font-size: 14px; }
+  .head { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+  a { color: var(--foreground-secondary); text-decoration: none; }
+  a:hover { color: var(--foreground); text-decoration: underline; }
+  .legal { max-width: 1240px; margin: 0 auto; padding: 16px 32px 32px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 13px; color: var(--muted-foreground); }
+  @media (max-width: 720px) { .cols, .legal { padding-left: 16px; padding-right: 16px; } }
+</style>

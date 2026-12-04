@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+import { u, pages, CONTACT } from '../lib';
+
+class Component {
+  renderVals() {
+    return {
+      free: [
+        'Virtual machines, Linux and Windows Server',
+        'VPCs, firewalls, web publishing and Tailscale access',
+        'Block volumes, object storage and Ceph',
+        'Managed PostgreSQL with backups',
+        'Directories, with backups and patching',
+        'Two-factor sign-in, the activity log, signed updates',
+        'Help from the documentation and the community',
+      ],
+      standard: [
+        'Unlimited support requests in New Zealand business hours',
+        'A reply by the next business day; within 4 business hours when the platform is down',
+        'Help planning, installing and upgrading',
+        'Single sign-on with your identity provider (coming)',
+      ],
+      premium: [
+        '24/7 for critical issues, with a reply within 1 hour',
+        'High availability and live migration (coming)',
+        'Off-site backups (coming)',
+        'Windows licence management and reporting (coming)',
+      ],
+      provider: [
+        'Service-provider mode: many customers, each in their own tenant',
+        'A public portal in your branding, at your address',
+        'SPLA reporting for customers\' Windows VMs (coming)',
+        'Volume pricing over 10 hosts',
+      ],
+    };
+  }
+}
+const { free, standard, premium, provider } = new Component().renderVals();
+---
+<Base title="vBase pricing" description="vBase is free to install and use. Support Assurance adds a direct line to its engineers, per host per year." current="pricing">
+<div>
+
+  <section aria-labelledby="top" style="max-width: 1240px; margin: 0 auto; padding: 80px var(--gutter) 40px; display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center">
+    <h1 id="top" style="margin: 0; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.06; font-weight: 800; letter-spacing: -0.02em">Free to run. Support when you want it.</h1>
+    <p style="margin: 0; font-size: 19px; color: var(--foreground-secondary); max-width: 38em">vBase is free to install and use. Support Assurance adds a direct line to its engineers, and features for larger platforms.</p>
+  </section>
+
+  <section aria-label="Editions" style="max-width: 1240px; margin: 0 auto; padding: 8px var(--gutter) 24px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; align-items: stretch">
+      <div class="ug-card" style="padding: 26px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 20px; font-weight: 800">Free</span>
+          <span style="color: var(--foreground-secondary); font-size: 15px">Homelabs, small offices, and trying vBase out.</span>
+        </div>
+        <span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px"><span style="font-size: 36px; font-weight: 800; letter-spacing: -0.02em">$0</span><span style="color: var(--muted-foreground); font-size: 14px"></span></span>
+        <a href={u(pages.download)} class="ug-btn ug-btn--lg" style="text-decoration: none; justify-content: center">Download vBase</a>
+        
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+          {free.map((f) => (
+            <li style="display: flex; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg><span>{f}</span></li>
+          ))}
+        </ul>
+      </div>
+      <div class="ug-card" style="padding: 26px; display: flex; flex-direction: column; gap: 14px; border: 2px solid var(--inverse)">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 20px; font-weight: 800">Standard</span>
+          <span style="color: var(--foreground-secondary); font-size: 15px">Organisations running vBase for their work.</span>
+        </div>
+        <span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px"><span style="font-size: 36px; font-weight: 800; letter-spacing: -0.02em">$1,200</span><span style="color: var(--muted-foreground); font-size: 14px">NZD per host, per year</span></span>
+        <a href={CONTACT} class="ug-btn ug-btn--primary ug-btn--lg" style="text-decoration: none; justify-content: center">Talk to us</a>
+        <span style="font-size: 14px; font-weight: 700">Everything in Free, and:</span>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+          {standard.map((f) => (
+            <li style="display: flex; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg><span>{f}</span></li>
+          ))}
+        </ul>
+      </div>
+      <div class="ug-card" style="padding: 26px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 20px; font-weight: 800">Premium</span>
+          <span style="color: var(--foreground-secondary); font-size: 15px">Platforms that must stay up around the clock.</span>
+        </div>
+        <span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px"><span style="font-size: 36px; font-weight: 800; letter-spacing: -0.02em">$2,400</span><span style="color: var(--muted-foreground); font-size: 14px">NZD per host, per year</span></span>
+        <a href={CONTACT} class="ug-btn ug-btn--lg" style="text-decoration: none; justify-content: center">Talk to us</a>
+        <span style="font-size: 14px; font-weight: 700">Everything in Standard, and:</span>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+          {premium.map((f) => (
+            <li style="display: flex; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg><span>{f}</span></li>
+          ))}
+        </ul>
+      </div>
+      <div class="ug-card" style="padding: 26px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 20px; font-weight: 800">Service provider</span>
+          <span style="color: var(--foreground-secondary); font-size: 15px">Hosting companies selling cloud to their customers.</span>
+        </div>
+        <span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px"><span style="font-size: 36px; font-weight: 800; letter-spacing: -0.02em">By agreement</span><span style="color: var(--muted-foreground); font-size: 14px">from the Premium rate</span></span>
+        <a href={CONTACT} class="ug-btn ug-btn--lg" style="text-decoration: none; justify-content: center">Talk to us</a>
+        <span style="font-size: 14px; font-weight: 700">Everything in Premium, and:</span>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+          {provider.map((f) => (
+            <li style="display: flex; gap: 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12l5 5L20 7"></path></svg><span>{f}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <p style="margin: 16px 0 0; font-size: 14px; color: var(--muted-foreground)">Prices in New Zealand dollars, excluding GST. Per physical host, however many processors it has. Pay three years upfront and save 10%. Items marked (coming) are planned.</p>
+  </section>
+
+  <section aria-labelledby="faq" style="max-width: 880px; margin: 0 auto; padding: 72px var(--gutter) 24px">
+    <h2 id="faq" style="margin: 0 0 20px; font-size: 28px; font-weight: 800">Questions</h2>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <details class="ug-card" style="padding: 18px 20px" open>
+        <summary style="cursor: pointer; font-weight: 800">Is the free edition really free?</summary>
+        <p style="margin: 10px 0 0; color: var(--foreground-secondary)">Yes: download it, install it on your own servers and use it. You pay only if you want Support Assurance.</p>
+      </details>
+      <details class="ug-card" style="padding: 18px 20px">
+        <summary style="cursor: pointer; font-weight: 800">What counts as a host?</summary>
+        <p style="margin: 10px 0 0; color: var(--foreground-secondary)">A physical server running vBase, however many processors it has.</p>
+      </details>
+      <details class="ug-card" style="padding: 18px 20px">
+        <summary style="cursor: pointer; font-weight: 800">Can I start free and add Support Assurance later?</summary>
+        <p style="margin: 10px 0 0; color: var(--foreground-secondary)">Yes. Nothing to reinstall: the same platform, with support and the extra features turned on.</p>
+      </details>
+      <details class="ug-card" style="padding: 18px 20px">
+        <summary style="cursor: pointer; font-weight: 800">Does vBase include Windows Server licences?</summary>
+        <p style="margin: 10px 0 0; color: var(--foreground-secondary)">No. You bring your own licences, or a service provider covers them under SPLA. Licence management in vBase is coming.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="talk" style="max-width: 1240px; margin: 0 auto; padding: 64px var(--gutter) 96px">
+    <div style="border-radius: 14px; background: var(--inverse); color: var(--inverse-foreground); padding: 40px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 6px; max-width: 38em">
+        <h2 id="talk" style="margin: 0; font-size: 26px; font-weight: 800">Talk to us about Support Assurance</h2>
+        <p style="margin: 0; color: #d7ded8">Tell us how many hosts you run, and what you run on them.</p>
+      </div>
+      <a href={CONTACT} class="ug-btn ug-btn--lg" style="background: var(--brand); color: var(--brand-foreground); border-color: var(--brand); text-decoration: none">Contact ONECOMET</a>
+    </div>
+  </section>
+</div>
+</Base>
