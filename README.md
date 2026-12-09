@@ -1,6 +1,6 @@
 # vBase website
 
-The marketing website for vBase, ONECOMET's private cloud platform. Built with [Astro](https://astro.build) and published to GitHub Pages on every push to `main`.
+The marketing website for vBase, ONECOMET's private cloud platform. Built with [Astro](https://astro.build). Every push to `main` syncs the built site into the `vbase-website` bucket on vBase, which hosts it as a static website at https://vbase.onecomet.co.nz (the bucket's Website tab in vStrata). The sync uses an S3 key that can write only to that bucket (repository secrets `VBASE_S3_ACCESS_KEY`, `VBASE_S3_SECRET_KEY`).
 
 The pages come from the reviewed design canvas: Home, Features, Homelabs, Organisations, Pricing and Download, with a shared header and footer. Styles use the Unicron design system's tokens (`src/styles/unicron.css`).
 
@@ -19,11 +19,6 @@ npm install --no-save --force @astrojs/compiler-binding-wasm32-wasi@<the binding
 mv node_modules/@astrojs/compiler-binding-linux-x64-gnu node_modules/.compiler-binding-native.disabled
 NAPI_RS_FORCE_WASI=1 npm run build
 ```
-
-## Before launch
-
-- The site asks search engines not to index it until `LAUNCHED: "1"` is set in `.github/workflows/deploy.yml`.
-- Its own address: set `SITE` and `BASE` in the workflow, add `public/CNAME`, and point the DNS record (DNS only, not proxied) at GitHub Pages.
 
 ## Rules
 
