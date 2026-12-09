@@ -18,11 +18,12 @@ class Component {
         'Unlimited support requests in New Zealand business hours',
         'A reply by the next business day; within 4 business hours when the platform is down',
         'Help planning, installing and upgrading',
+        'High availability: the platform keeps running when a host fails (coming)',
         'Single sign-on with your identity provider (coming)',
       ],
       premium: [
         '24/7 for critical issues, with a reply within 1 hour',
-        'High availability and live migration (coming)',
+        'Live migration of running VMs between hosts (coming)',
         'Off-site backups (coming)',
         'Windows licence management and reporting (coming)',
       ],
@@ -116,7 +117,7 @@ const { free, standard, premium, provider } = new Component().renderVals();
       </details>
       <details class="ug-card" style="padding: 18px 20px">
         <summary style="cursor: pointer; font-weight: 800">What counts as a host?</summary>
-        <p style="margin: 10px 0 0; color: var(--foreground-secondary)">A physical server running vBase, however many processors it has.</p>
+        <p style="margin: 10px 0 0; color: var(--foreground-secondary)">A physical server running vBase, however many processors it has. The small witness that high availability uses to break ties doesn't count.</p>
       </details>
       <details class="ug-card" style="padding: 18px 20px">
         <summary style="cursor: pointer; font-weight: 800">Can I start free and add Support Assurance later?</summary>
