@@ -1,5 +1,5 @@
-# Build the website on every push and pull request. On main, publish the built site
-# to the "deploy" branch; the web server (a VM on vBase) pulls that branch every few minutes.
+# Build the website on every push and pull request. On main, sync the built site into its
+# bucket on vBase (a static website: vBase serves the bucket at vbase.onecomet.co.nz over HTTPS).
 name: Build and publish
 
 on:
@@ -43,24 +43,25 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-24.04
-    permissions:
-      contents: write
     steps:
       - uses: actions/download-artifact@v8.0.2
         with:
           name: site
           path: site
-      - name: Commit the built site to the deploy branch
+      - name: Sync the site into its bucket
         env:
-          REPO: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+          AWS_ACCESS_KEY_ID: ${{ secrets.VBASE_S3_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.VBASE_S3_SECRET_KEY }}
+          AWS_DEFAULT_REGION: default
+          # vBase's S3 (Ceph RGW): path-style addresses, checksums only where S3 requires them
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          ENDPOINT: https://s3.onecomet.co.nz
+          BUCKET: vbase-website
         run: |
-          git clone -q --depth 1 -b deploy "$REPO" out || { git init -q -b deploy out; git -C out remote add origin "$REPO"; }
-          find out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -a site/. out/
-          cd out
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then echo "No change to the site"; exit 0; fi
-          git commit -q -m "Site built from ${GITHUB_SHA}"
-          git push -q origin deploy
+          aws configure set default.s3.addressing_style path
+          # Astro's hashed files never change: cache them for a year; everything else revalidates
+          aws s3 sync site/_astro "s3://$BUCKET/_astro" --endpoint-url "$ENDPOINT" --delete \
+            --cache-control "public, max-age=31536000, immutable"
+          aws s3 sync site "s3://$BUCKET" --endpoint-url "$ENDPOINT" --delete --exclude "_astro/*" \
+            --cache-control "public, max-age=300"
