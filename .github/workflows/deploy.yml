@@ -60,6 +60,9 @@ jobs:
           BUCKET: vbase-website
         run: |
           aws configure set default.s3.addressing_style path
+          # The CLI's newer CRT transfer client signs Content-Length: 0 on deletes, which vBase's edge doesn't pass on,
+          # so sync --delete fails with SignatureDoesNotMatch. The classic client works (vBase todo: S3 through the edge).
+          aws configure set default.s3.preferred_transfer_client classic
           # Astro's hashed files never change: cache them for a year; everything else revalidates
           aws s3 sync site/_astro "s3://$BUCKET/_astro" --endpoint-url "$ENDPOINT" --delete \
             --cache-control "public, max-age=31536000, immutable"
