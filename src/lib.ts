@@ -9,6 +9,7 @@ export const pages = {
   organisations: '/organisations/',
   pricing: '/pricing/',
   download: '/download/',
+  accessibility: '/accessibility/',
 } as const;
 
 /** Until launch, ask search engines not to index the site. Set LAUNCHED=1 in the workflow to launch. */

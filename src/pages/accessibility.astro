@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTACT } from '../lib';
+---
+<Base title="Accessibility" description="ONECOMET's accessibility statement for the vBase website, the vStrata console and Filebase: our aim, how we test, what we know is not yet right, and how to report a barrier." current="accessibility">
+<div>
+  <section aria-labelledby="top" style="max-width: 760px; margin: 0 auto; padding: 80px var(--gutter) 96px; display: flex; flex-direction: column; gap: 16px">
+    <h1 id="top" style="margin: 0; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.06; font-weight: 800; letter-spacing: -0.02em">Accessibility</h1>
+    <p style="margin: 0; font-size: 19px; color: var(--foreground-secondary)">Last reviewed 17 December 2026.</p>
+
+    <h2 style="margin: 32px 0 0; font-size: 26px; font-weight: 800">Our commitment</h2>
+    <p style="margin: 0">ONECOMET aims for the Web Content Accessibility Guidelines (WCAG) 2.2, level AA, across the vBase website, the vStrata console and Filebase.</p>
+
+    <h2 style="margin: 32px 0 0; font-size: 26px; font-weight: 800">How we test</h2>
+    <p style="margin: 0">We run automated checks with axe, then check by hand: keyboard-only use, visible focus, and a screen reader. Automated checks find only some problems, so the manual checks matter. We last checked on 17 December 2026.</p>
+
+    <h2 style="margin: 32px 0 0; font-size: 26px; font-weight: 800">Status, by product</h2>
+
+    <h3 style="margin: 8px 0 0; font-size: 20px; font-weight: 800">This website</h3>
+    <p style="margin: 0">On 17 December 2026 we ran axe against every page at desktop and phone widths, using the WCAG 2.0, 2.1 and 2.2 level A and AA rules, and tested the skip link, focus and the navigation by keyboard. Every page passed with no violations at both widths. Axe flagged one item for review, a section on the Organisations page labelled by a heading that did not exist, and we fixed it. The skip link, visible focus and the navigation all work by keyboard. We have not tested every page with every screen reader, and automated checks cannot catch everything, so some issues may remain.</p>
+
+    <h3 style="margin: 8px 0 0; font-size: 20px; font-weight: 800">Filebase (file sharing, in beta)</h3>
+    <p style="margin: 0">We audited Filebase on 16 and 17 December 2026 against WCAG 2.2 AA and found no blockers. We know of the issues listed under known limitations below, and we are fixing them now.</p>
+
+    <h3 style="margin: 8px 0 0; font-size: 20px; font-weight: 800">vStrata console</h3>
+    <p style="margin: 0">The console is built on accessible components, with keyboard support and labelled controls. It has not yet been formally audited. We plan to audit it.</p>
+
+    <h2 style="margin: 32px 0 0; font-size: 26px; font-weight: 800">Known limitations</h2>
+    <p style="margin: 0">In Filebase, we are fixing:</p>
+    <ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px">
+      <li>Text contrast in the sidebar in dark mode.</li>
+      <li>Sign-in error messages: their contrast is too low, and screen readers don't announce them.</li>
+      <li>The focus ring on the sign-in page.</li>
+      <li>The details panel: Escape doesn't close it properly, and focus isn't handled correctly.</li>
+      <li>The skip link.</li>
+      <li>Where focus goes after you delete a file.</li>
+      <li>Error pages that have no headings.</li>
+    </ul>
+    <p style="margin: 0">We have not audited the vStrata console yet, so it may have barriers we don't know about. Content that other people provide, such as documents uploaded to Filebase, is not covered by this statement.</p>
+
+    <h2 style="margin: 32px 0 0; font-size: 26px; font-weight: 800">Report a barrier</h2>
+    <p style="margin: 0">If something on our website or products is hard to use, tell us through <a href={CONTACT}>the contact form</a>. Choose or mention "Accessibility". We reply within 5 working days and tell you what we will do. We can also provide information in another format on request.</p>
+
+    <h2 style="margin: 32px 0 0; font-size: 26px; font-weight: 800">Formal conformance report</h2>
+    <p style="margin: 0">Organisations can ask for an Accessibility Conformance Report (VPAT) through <a href={CONTACT}>the same form</a>. We are preparing one. It is not available yet.</p>
+
+    <h2 style="margin: 32px 0 0; font-size: 26px; font-weight: 800">Review</h2>
+    <p style="margin: 0">We review this statement at least every six months. Last reviewed 17 December 2026.</p>
+  </section>
+</div>
+</Base>
