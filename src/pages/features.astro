@@ -4,9 +4,9 @@ import { u, pages, CONTACT } from '../lib';
 
 class Component {
   renderVals() {
-    const A = 'Available', C = 'Coming';
+    const A = 'Available', B = 'Beta', C = 'Coming';
     const g = (id, title, text, items) => ({ id, title, text, items: items.map(([state, name, t]) => ({
-      state, name, text: t, pillClass: state === A ? 'ug-pill ug-pill--success' : 'ug-pill ug-pill--neutral' })) });
+      state, name, text: t, pillClass: state === A ? 'ug-pill ug-pill--success' : state === B ? 'ug-pill ug-pill--info' : 'ug-pill ug-pill--neutral' })) });
     return { groups: [
       g('compute', 'Compute', 'Virtual machines for Linux and Windows, on KVM.', [
         [A, 'Linux and Windows Server VMs', 'Import cloud images (Ubuntu, Debian and others) or build Windows Server templates from Microsoft\'s ISO. Sizes by instance type; SSH keys or an admin password set at first boot.'],
@@ -21,7 +21,7 @@ class Component {
         [A, 'Firewalls you can see working', 'Stateful rules at each VM\'s port, so they hold between VMs on the same subnet too. See the rules in effect with new-connection counts, counters for blocked traffic, and a check that what you set is what is running.'],
         [A, 'Connection tester', 'Ask "why can\'t A reach B?" and get the answer from your firewalls, routes and subnets, without sending a single packet.'],
         [A, 'Public access in one place', 'Websites with automatic HTTPS at your own domain, single-port forwards that can be limited to the addresses you allow, and floating IPs.'],
-        [A, 'Floating IPs', 'Give a VM its own public address, and take it back or move it when you need to.'],
+        [C, 'Floating IPs', 'Give a VM its own public address, and take it back or move it when you need to.'],
         [A, 'The router, in plain view', 'The router page shows live rule counters. If someone changes the router by hand, vBase notices and puts the rules back.'],
         [A, 'Edge block list', 'Platform operators can block an address at the edge, before it reaches any tenant.'],
         [A, 'Tailscale access', 'Reach a VPC from your laptop or phone through your own tailnet, with nothing opened to the internet.'],
@@ -41,7 +41,7 @@ class Component {
         [A, 'Object storage', 'S3-compatible buckets with keys per tenant, for backups and apps.'],
         [A, 'Two copies of everything', 'Every piece of data on two disks, ideally on two servers. vBase sets Ceph up and keeps it healthy.'],
         [A, 'Drive health', 'Every drive checked every 15 minutes, with a plain verdict and steps to replace one.'],
-        [C, 'File sharing', 'Shared folders for teams, in the browser and on their computers.'],
+        [B, 'File sharing', 'Shared folders for teams, in the browser and on their computers, with office documents edited together. In beta: available now, still being improved.'],
       ]),
       g('data', 'Databases', 'Managed PostgreSQL inside your private network.', [
         [A, 'PostgreSQL', 'A database in a few clicks, reachable only from your VPC.'],
@@ -86,6 +86,7 @@ const { groups } = new Component().renderVals();
     <p style="margin: 0; font-size: 19px; color: var(--foreground-secondary); max-width: 40em">What's in vBase today, and what's coming next. Each part is managed from vStrata, the console, and from the API.</p>
     <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--muted-foreground)">
       <span class="ug-pill ug-pill--success">Available</span> in vBase now
+      <span class="ug-pill ug-pill--info" style="margin-left: 12px">Beta</span> available, still being improved
       <span class="ug-pill ug-pill--neutral" style="margin-left: 12px">Coming</span> planned, not built yet
     </div>
   </section>
