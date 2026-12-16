@@ -18,12 +18,23 @@ class Component {
       ]),
       g('network', 'Networking', 'Private networks for every tenant, with a router you never have to log in to.', [
         [A, 'VPCs and subnets', 'Isolated networks per tenant, with public and private subnets. Public ones reach the internet through the router.'],
-        [A, 'Firewalls', 'Stateful rules at each VM\'s port, so they hold between VMs on the same subnet too.'],
-        [A, 'Web publishing', 'Put a website on a VM online at your own domain, with an HTTPS certificate issued and renewed for you.'],
+        [A, 'Firewalls you can see working', 'Stateful rules at each VM\'s port, so they hold between VMs on the same subnet too. See the rules in effect with new-connection counts, counters for blocked traffic, and a check that what you set is what is running.'],
+        [A, 'Connection tester', 'Ask "why can\'t A reach B?" and get the answer from your firewalls, routes and subnets, without sending a single packet.'],
+        [A, 'Public access in one place', 'Websites with automatic HTTPS at your own domain, single-port forwards that can be limited to the addresses you allow, and floating IPs.'],
+        [A, 'Floating IPs', 'Give a VM its own public address, and take it back or move it when you need to.'],
+        [A, 'The router, in plain view', 'The router page shows live rule counters. If someone changes the router by hand, vBase notices and puts the rules back.'],
+        [A, 'Edge block list', 'Platform operators can block an address at the edge, before it reaches any tenant.'],
         [A, 'Tailscale access', 'Reach a VPC from your laptop or phone through your own tailnet, with nothing opened to the internet.'],
-        [C, 'Floating IPs', 'A public address you move between VMs.'],
         [C, 'DNS zones', 'Your domains\' records hosted in vBase. (A directory already serves DNS to its whole VPC.)'],
         [C, 'VPNs', 'Site-to-site links between a VPC and your office.'],
+      ]),
+      g('secrets', 'Secrets Manager', 'Passwords, keys and tokens kept out of your code, your images and your disks.', [
+        [A, 'Encrypted with your own key', 'Each tenant\'s secrets are encrypted with that tenant\'s own key. Nobody, including your own admins, can read a value back from the console or API.'],
+        [A, 'Delivered only to VMs you grant', 'A granted VM receives a secret into memory, never written to disk, over a private channel with no network path to it. There is no metadata address for a web flaw (SSRF) to reach.'],
+        [A, 'Versions and rollback', 'Every change is a new version. Roll back to an earlier one in a click.'],
+        [A, 'Rotation reminders', 'Set how often a secret should change, and vBase reminds you when it is due.'],
+        [A, 'Tamper-evident audit', 'Every create, grant, delivery and change is logged in a chain that shows if anything was altered. Export it when an auditor asks.'],
+        [A, 'Protected VMs', 'For a VM that holds secrets, control who can reach inside it, so a secret in memory stays there.'],
       ]),
       g('storage', 'Storage', 'Ceph underneath, so a failed disk doesn\'t lose data.', [
         [A, 'Block volumes', 'Disks you attach to VMs, grow, and snapshot.'],
@@ -43,6 +54,12 @@ class Component {
         [A, 'Members and roles', 'Owner, admin, operator and viewer in each tenant, invitations by email, and API tokens.'],
         [C, 'Microsoft Active Directory', 'Directories on Windows Server controllers, for software that needs Microsoft\'s own.'],
       ]),
+      g('operations', 'Operations', 'Know what your hardware is doing and what it costs to run.', [
+        [A, 'Power and temperature', 'Watts and temperatures for every host, measured at the power supplies where the server has a BMC.'],
+        [A, 'Energy use', 'kWh per host and per site over time, with CSV export.'],
+        [C, 'Alerts', 'Notifications when power, heat or a drive goes out of range.'],
+        [C, 'Cost reports', 'Power and running cost per site and per tenant.'],
+      ]),
       g('platform', 'Running the platform', 'The parts that keep vBase itself easy to run.', [
         [A, 'Install from a USB stick', 'vBase Imager writes the stick; each server boots from it and joins the first.'],
         [A, 'Signed updates from the console', 'Releases are signed. Install one from the console, host by host, the control plane last.'],
@@ -52,6 +69,9 @@ class Component {
         [C, 'Apps for homelabs', 'One-click apps and bundles: Home Assistant, Jellyfin, Immich and more.'],
         [C, 'Containers', 'Run container images without managing VMs.'],
         [C, 'Virtual desktops', 'Windows desktops in the browser for your team (Workspaces).'],
+      ]),
+      g('telco', 'For telcos and voice operators', 'Voice workloads on your own hardware.', [
+        [C, 'One-click PBX hosting', 'Launch a 3CX phone system for a customer in one click. Planned, not built yet.'],
       ]),
     ] };
   }
