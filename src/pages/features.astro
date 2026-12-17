@@ -4,14 +4,16 @@ import { u, pages, CONTACT } from '../lib';
 
 class Component {
   renderVals() {
-    const A = 'Available', B = 'Beta', C = 'Coming';
+    const A = 'Available', B = 'Beta', P = 'Preview', C = 'Coming';
+    const pill = { [A]: 'ug-pill ug-pill--success', [B]: 'ug-pill ug-pill--info', [P]: 'ug-pill ug-pill--warning', [C]: 'ug-pill ug-pill--neutral' };
     const g = (id, title, text, items) => ({ id, title, text, items: items.map(([state, name, t]) => ({
-      state, name, text: t, pillClass: state === A ? 'ug-pill ug-pill--success' : state === B ? 'ug-pill ug-pill--info' : 'ug-pill ug-pill--neutral' })) });
+      state, name, text: t, pillClass: pill[state] })) });
     return { groups: [
       g('compute', 'Compute', 'Virtual machines for Linux and Windows, on KVM.', [
         [A, 'Linux and Windows Server VMs', 'Import cloud images (Ubuntu, Debian and others) or build Windows Server templates from Microsoft\'s ISO. Sizes by instance type; SSH keys or an admin password set at first boot.'],
         [A, 'Console in the browser', 'The graphical screen and the serial console, from any browser. No VPN or client needed.'],
-        [A, 'Snapshots', 'Snapshots of a VM\'s disks, kept on Ceph; roll back or make a new VM from one.'],
+        [A, 'Snapshots', 'Snapshots of a VM\'s disks, kept on Ceph; roll back or make a new VM from one. Daily snapshots on a schedule, keeping as many as you choose.'],
+        [A, 'Patch reporting', 'Pending updates, security updates and restarts in every Linux and Windows VM, worst first, checked every 6 hours. Nothing is installed for you.'],
         [A, 'Software at first boot', 'Choose software from a catalog when you launch a Windows VM, and it\'s installed before you sign in.'],
         [A, 'Endpoint protection', 'Optional ThreatDown agent on new VMs, with each VM\'s protection shown in the console.'],
         [C, 'Windows licensing', 'Activation your way: a provider\'s SPLA, your KMS host, MAK keys or Datacenter per host, with reporting.'],
@@ -25,6 +27,7 @@ class Component {
         [A, 'The router, in plain view', 'The router page shows live rule counters. If someone changes the router by hand, vBase notices and puts the rules back.'],
         [A, 'Edge block list', 'Platform operators can block an address at the edge, before it reaches any tenant.'],
         [A, 'Tailscale access', 'Reach a VPC from your laptop or phone through your own tailnet, with nothing opened to the internet.'],
+        [A, 'LAN access', 'Let your office network reach a VPC\'s subnets directly through the router: no NAT and no software on the computers.'],
         [C, 'DNS zones', 'Your domains\' records hosted in vBase. (A directory already serves DNS to its whole VPC.)'],
         [C, 'VPNs', 'Site-to-site links between a VPC and your office.'],
       ]),
@@ -33,14 +36,20 @@ class Component {
         [A, 'Delivered only to VMs you grant', 'A granted VM receives a secret into memory, never written to disk, over a private channel with no network path to it. There is no metadata address for a web flaw (SSRF) to reach.'],
         [A, 'Versions and rollback', 'Every change is a new version. Roll back to an earlier one in a click.'],
         [A, 'Rotation reminders', 'Set how often a secret should change, and vBase reminds you when it is due.'],
+        [A, 'Apply a new value everywhere', 'After a rotation or a rollback, Apply now refreshes each VM that uses the secret, one at a time, and restarts its services if you ask. If one fails, the rest are left alone.'],
+        [A, 'Import from a .env file', 'Paste one, or import a file straight from a VM without the values passing through your browser. Then shred the file on the VM.'],
+        [A, 'Alerts and a daily digest', 'Email when a VM keeps asking for secrets it isn\'t granted, when a platform admin changes a grant, and a daily note of where the audit log ends and whether it verifies.'],
         [A, 'Tamper-evident audit', 'Every create, grant, delivery and change is logged in a chain that shows if anything was altered. Export it when an auditor asks.'],
         [A, 'Protected VMs', 'For a VM that holds secrets, control who can reach inside it, so a secret in memory stays there.'],
       ]),
       g('storage', 'Storage', 'Ceph underneath, so a failed disk doesn\'t lose data.', [
         [A, 'Block volumes', 'Disks you attach to VMs, grow, and snapshot.'],
-        [A, 'Object storage', 'S3-compatible buckets with keys per tenant, for backups and apps.'],
+        [A, 'SSD and HDD tiers', 'Put each volume, VM disk or database on fast SSD or roomy HDD, and move a volume to the other tier later.'],
+        [A, 'Object storage', 'S3-compatible buckets with keys per tenant, for backups and apps. Upload and download in the browser, lifecycle rules, limits and monthly usage.'],
+        [A, 'Static websites', 'Serve a bucket as a website at your own domain, with automatic HTTPS, response headers, and paths such as /api sent to a VM.'],
         [A, 'Two copies of everything', 'Every piece of data on two disks, ideally on two servers. vBase sets Ceph up and keeps it healthy.'],
         [A, 'Drive health', 'Every drive checked every 15 minutes, with a plain verdict and steps to replace one.'],
+        [A, 'Early storage warnings', 'An email when a disk passes 75% full or stays down for an hour, well before Ceph itself complains.'],
         [B, 'File sharing', 'Shared folders for teams, in the browser and on their computers, with office documents edited together. In beta: available now, still being improved.'],
       ]),
       g('data', 'Databases', 'Managed PostgreSQL inside your private network.', [
@@ -56,19 +65,24 @@ class Component {
       ]),
       g('operations', 'Operations', 'Know what your hardware is doing and what it costs to run.', [
         [A, 'Power and temperature', 'Watts and temperatures for every host, measured at the power supplies where the server has a BMC.'],
-        [A, 'Energy use', 'kWh per host and per site over time, with CSV export.'],
-        [C, 'Alerts', 'Notifications when power, heat or a drive goes out of range.'],
-        [C, 'Cost reports', 'Power and running cost per site and per tenant.'],
+        [A, 'Energy use and cost', 'kWh per host and per site over time, priced with your electricity plan (anytime or time of use), with CSV export.'],
+        [C, 'Alerts', 'Notifications when power or heat goes out of range.'],
+        [C, 'Cost per tenant', 'Running cost split by tenant.'],
       ]),
       g('platform', 'Running the platform', 'The parts that keep vBase itself easy to run.', [
         [A, 'Install from a USB stick', 'vBase Imager writes the stick; each server boots from it and joins the first.'],
         [A, 'Signed updates from the console', 'Releases are signed. Install one from the console, host by host, the control plane last.'],
         [A, 'Activity log', 'Every change and every sign-in, failed ones too, with who did it.'],
+        [A, 'Tenancies', 'Platform admins create a tenancy with its owner invited, set quotas (VMs, vCPUs, memory, storage, public addresses), suspend one with a reason, and close it.'],
+        [A, 'Move a VPC to another tenancy', 'Hand a VPC and everything in it to another tenancy, with a check of what moves first and no change to running VMs.'],
         [A, 'Branding and a public portal', 'Your name, logo and colours on the sign-in page and email, at your own address.'],
         [A, 'Email, with a test mode', 'Send through your mail server, or keep email in vBase while you test.'],
         [C, 'Apps for homelabs', 'One-click apps and bundles: Home Assistant, Jellyfin, Immich and more.'],
         [C, 'Containers', 'Run container images without managing VMs.'],
-        [C, 'Virtual desktops', 'Windows desktops in the browser for your team (Workspaces).'],
+      ]),
+      g('desktops', 'Virtual desktops', 'Desktops for your team, and a small operating system for the computers they use them from.', [
+        [C, 'Workspaces', 'Windows desktops for your team, run on vBase and opened in the browser or from thinOS.'],
+        [P, 'thinOS Connect', 'Turns a thin client or an old PC into a remote-desktop terminal. Early builds to try now (below).'],
       ]),
       g('telco', 'For telcos and voice operators', 'Voice workloads on your own hardware.', [
         [C, 'One-click PBX hosting', 'Launch a 3CX phone system for a customer in one click. Planned, not built yet.'],
@@ -77,8 +91,15 @@ class Component {
   }
 }
 const { groups } = new Component().renderVals();
+const thinos: [string, string][] = [
+  ['Runs from a USB stick', 'Write the stick with vBase Imager, which checks the download and reads the stick back. Installing to the computer\'s own disk from the same stick is planned.'],
+  ['Remote desktops', 'Saved computers over RDP or SPICE, with sound. Reach private networks through Tailscale, signed in once per device.'],
+  ['A browser that forgets', 'A built-in web browser for a quick search, with a fresh profile each time: nothing is saved when it closes.'],
+  ['Safe, signed updates', 'Two copies of the system. A signed update goes to the spare copy; if it doesn\'t start, the computer goes back to the one that worked.'],
+  ['Coming next', 'Opening vBase Workspaces from thinOS, installing to disk, and tested thin-client models. A fuller Desktop edition with profiles that follow you is planned.'],
+];
 ---
-<Base title="vBase features" description="What's in vBase today, and what's coming: compute, networking, storage, databases, directories and security." current="features">
+<Base title="vBase features" description="What's in vBase today, and what's coming: compute, networking, storage, databases, directories, security and virtual desktops." current="features">
 <div>
 
   <section aria-labelledby="top" style="max-width: 1240px; margin: 0 auto; padding: 72px var(--gutter) 32px; display: flex; flex-direction: column; gap: 14px">
@@ -87,6 +108,7 @@ const { groups } = new Component().renderVals();
     <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--muted-foreground)">
       <span class="ug-pill ug-pill--success">Available</span> in vBase now
       <span class="ug-pill ug-pill--info" style="margin-left: 12px">Beta</span> available, still being improved
+      <span class="ug-pill ug-pill--warning" style="margin-left: 12px">Preview</span> early builds to try, not for everyday use yet
       <span class="ug-pill ug-pill--neutral" style="margin-left: 12px">Coming</span> planned, not built yet
     </div>
   </section>
@@ -97,7 +119,7 @@ const { groups } = new Component().renderVals();
   </figure>
 
   <div style="max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter) 96px; display: flex; flex-direction: column; gap: 40px">
-    {groups.map((g) => (
+    {groups.map((g) => (<>
       <section aria-labelledby={g.id} style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px; padding-top: 32px; border-top: 1px solid var(--border)">
         <div style="display: flex; flex-direction: column; gap: 8px">
           <h2 id={g.id} style="margin: 0; font-size: 24px; font-weight: 800">{g.title}</h2>
@@ -115,7 +137,31 @@ const { groups } = new Component().renderVals();
           ))}
         </ul>
       </section>
-    ))}
+      {g.id === 'desktops' && (
+        <div id="thinos" aria-labelledby="thinos-title" role="region" class="ug-card" style="padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 28px; background: var(--background-subtle)">
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <span style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+              <h3 id="thinos-title" style="margin: 0; font-size: 22px; font-weight: 800">thinOS</h3>
+              <span class="ug-pill ug-pill--warning">Preview</span>
+            </span>
+            <p style="margin: 0; color: var(--foreground-secondary)">A small, fast operating system for the computers your team uses to reach their desktops. thinOS Connect, the first edition, starts straight into a list of remote desktops, with a web browser for everything else. It's built on Alpine Linux and is open source under the Apache 2.0 licence.</p>
+            <p style="margin: 0; color: var(--foreground-secondary)">It's early. Preview and development builds run in virtual machines and on the laptop we test on; thin-client models haven't been tested yet. Try it on a spare machine, not on the desks your team relies on.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px">
+              <a href="https://github.com/MSNFernando/thinos" class="ug-btn ug-btn--primary" style="text-decoration: none">thinOS on GitHub</a>
+              <a href={u(pages.download)} class="ug-btn" style="text-decoration: none">Get vBase Imager</a>
+            </div>
+          </div>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+            {thinos.map(([name, text]) => (
+              <li style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle)">
+                <span style="font-weight: 800">{name}</span>
+                <span style="color: var(--foreground-secondary)">{text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>))}
   </div>
 </div>
 </Base>
